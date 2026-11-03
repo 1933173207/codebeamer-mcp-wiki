@@ -85,6 +85,8 @@ Or add it manually to `.mcp.json` in the project root (or `~/.claude/mcp.json` f
 }
 ```
 
+> 💡 The examples below put credentials in the `env` block for simplicity. To keep them out of the config file, use [`CB_AUTH_FILE`](#storing-credentials-in-an-external-auth-file-recommended) instead — it works with every client.
+
 ### Claude Desktop
 
 Edit the config file for your platform:
@@ -205,7 +207,7 @@ Then use `"command": "codebeamer-mcp-wiki"` (no `args`) instead of `npx` in any 
 ### Pinning a specific version
 
 ```json
-"args": ["-y", "codebeamer-mcp-wiki@0.5.7"]
+"args": ["-y", "codebeamer-mcp-wiki@0.5.8"]
 ```
 
 ### Updates
@@ -214,9 +216,9 @@ Then use `"command": "codebeamer-mcp-wiki"` (no `args`) instead of `npx` in any 
 | ------ | --------------- |
 | `npx -y codebeamer-mcp-wiki` | Always fetches the latest version |
 | `npm install -g codebeamer-mcp-wiki` | Stays on installed version. Run `npm update -g codebeamer-mcp-wiki` to update |
-| Pinned version (`@0.5.7`) | Never auto-updates; change the version string manually |
+| Pinned version (`@0.5.8`) | Never auto-updates; change the version string manually |
 
-> ⚠️ **Never commit `.mcp.json` with real credentials** — it is listed in `.gitignore`.
+> ⚠️ **Never commit MCP config files with real credentials** — `.mcp.json` is listed in `.gitignore`. To avoid plaintext credentials entirely, use [`CB_AUTH_FILE`](#storing-credentials-in-an-external-auth-file-recommended) and keep the auth file git-ignored.
 
 ### From source (development)
 
@@ -362,3 +364,40 @@ Returns:
 | `CB_USERNAME` | Login username | _(required)_ |
 | `CB_PASSWORD` | Password | _(required)_ |
 | `CB_UNSAFE_SSL` | Set to `true` to allow connections to servers with unverified/self-signed certificates | `false` |
+| `CB_AUTH_FILE` | Path to a JSON file that provides the variables above (real environment variables take precedence) | _(optional)_ |
+
+### Storing credentials in an external auth file (recommended)
+
+To keep credentials out of MCP client configs (which are often shared or committed), set
+`CB_AUTH_FILE` to the absolute path of a JSON file containing the credentials:
+
+```json
+{
+  "CB_URL": "https://your-instance.example.com/cb/api",
+  "CB_USERNAME": "your_username",
+  "CB_PASSWORD": "your_password",
+  "CB_UNSAFE_SSL": "false"
+}
+```
+
+Any variables not present in the file fall back to real environment variables, and real
+environment variables always win when both are set. Git-ignore this file.
+
+In Trae, `${workspaceFolder}` can be used to reference a git-ignored file in the project root:
+
+```json
+{
+  "mcpServers": {
+    "CodeBeamer": {
+      "command": "npx",
+      "args": ["-y", "codebeamer-mcp-wiki"],
+      "env": {
+        "CB_AUTH_FILE": "${workspaceFolder}/cb-auth.json"
+      }
+    }
+  }
+}
+```
+
+Other clients without variable expansion can point `CB_AUTH_FILE` at any absolute path
+(e.g. `%USERPROFILE%\cb-auth.json`).
