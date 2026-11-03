@@ -12,3 +12,4 @@ Test/
 
 # Ignore the environment variable files.
 .env
+cb-auth.json
