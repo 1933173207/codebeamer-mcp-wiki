@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { WRITE } from "./annotations.js";
 
 export function registerAssociationWriteTools(
   server: McpServer,
@@ -10,6 +11,7 @@ export function registerAssociationWriteTools(
     "create_association",
     {
       title: "Create Association",
+      annotations: WRITE,
       description:
         "Create an association (link) between two Codebeamer work items. " +
         "Common association types: 'depends on', 'blocks', 'related to', 'derived from'. " +
@@ -60,6 +62,7 @@ export function registerAssociationWriteTools(
     "create_reference",
     {
       title: "Create Downstream Reference",
+      annotations: WRITE,
       description:
         "Add a downstream reference from one Codebeamer item to another. " +
         "Downstream references represent derivation/traceability links (e.g. a requirement derived from another). " +

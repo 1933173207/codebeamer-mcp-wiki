@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY } from "./annotations.js";
 import {
   formatTrackerList,
   formatTracker,
@@ -14,6 +15,7 @@ export function registerTrackerTools(
     "list_trackers",
     {
       title: "List Trackers",
+      annotations: READ_ONLY,
       description:
         "List all trackers (Requirements, Bugs, Test Cases, etc.) in a Codebeamer project. " +
         "Use the returned tracker IDs to list items or get tracker details.",
@@ -48,6 +50,7 @@ export function registerTrackerTools(
     "get_tracker",
     {
       title: "Get Tracker",
+      annotations: READ_ONLY,
       description:
         "Get details of a Codebeamer tracker including its field schema. " +
         "The field list shows what fields are available for items in this tracker, " +

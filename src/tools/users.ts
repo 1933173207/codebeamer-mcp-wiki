@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY } from "./annotations.js";
 import { formatUser } from "../formatters/user-formatter.js";
 
 export function registerUserTools(
@@ -11,6 +12,7 @@ export function registerUserTools(
     "get_user",
     {
       title: "Get User",
+      annotations: READ_ONLY,
       description:
         "Get profile details for a Codebeamer user by their numeric ID. " +
         "User IDs appear in item fields like assignedTo and createdBy.",

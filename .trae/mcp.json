@@ -1,0 +1,13 @@
+{
+    "mcpServers": {
+        "CodeBeamer": {
+            "command": "node",
+            "args": [
+                "${workspaceFolder}/dist/index.js"
+            ],
+            "env": {
+                "CB_AUTH_FILE": "${workspaceFolder}/cb-auth.json"
+            }
+        }
+    }
+}

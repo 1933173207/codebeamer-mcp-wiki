@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY } from "./annotations.js";
 import {
   formatProjectList,
   formatProject,
@@ -14,6 +15,7 @@ export function registerProjectTools(
     "list_projects",
     {
       title: "List Projects",
+      annotations: READ_ONLY,
       description:
         "List all Codebeamer projects the authenticated user can access. " +
         "Returns a summary table with project IDs, names, and keys. " +
@@ -44,6 +46,7 @@ export function registerProjectTools(
     "get_project",
     {
       title: "Get Project",
+      annotations: READ_ONLY,
       description:
         "Get full details for a single Codebeamer project by its numeric ID.",
       inputSchema: {

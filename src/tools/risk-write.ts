@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { WRITE } from "./annotations.js";
 import { formatItem } from "../formatters/item-formatter.js";
 
 export function registerRiskWriteTools(
@@ -11,6 +12,7 @@ export function registerRiskWriteTools(
     "create_harm",
     {
       title: "Create Harm",
+      annotations: WRITE,
       description:
         "Create a new item in a Codebeamer RM Harms List tracker. " +
         "Supports setting the IMDRF code (text) and Severity (integer 1–5). " +

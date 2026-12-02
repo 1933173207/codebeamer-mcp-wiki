@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY } from "./annotations.js";
 import {
   formatItemList,
   formatItemSummary,
@@ -14,6 +15,7 @@ export function registerItemTools(
     "search_items",
     {
       title: "Search Items (cbQL)",
+      annotations: READ_ONLY,
       description:
         "Search Codebeamer items using cbQL query language. " +
         "Examples: " +
@@ -49,6 +51,7 @@ export function registerItemTools(
     "list_tracker_items",
     {
       title: "List Tracker Items",
+      annotations: READ_ONLY,
       description:
         "List all items in a specific Codebeamer tracker with pagination. " +
         "Returns a table with item IDs, summaries, statuses, and priorities.",
@@ -87,6 +90,7 @@ export function registerItemTools(
     "get_item",
     {
       title: "Get Item",
+      annotations: READ_ONLY,
       description:
         "Get a lightweight summary of a Codebeamer work item: ID, name, tracker, status and description. " +
         "Use this when you only need to identify the item and read its description. " +

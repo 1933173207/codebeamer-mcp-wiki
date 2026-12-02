@@ -3,6 +3,7 @@ import { promises as fs } from "node:fs";
 import { basename, resolve } from "node:path";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY, WRITE, DOWNLOAD } from "./annotations.js";
 import {
   formatAttachment,
   formatAttachments,
@@ -16,6 +17,7 @@ export function registerAttachmentTools(
     "list_item_attachments",
     {
       title: "List Item Attachments",
+      annotations: READ_ONLY,
       description:
         "List all attachments of a Codebeamer tracker item. " +
         "Optionally filter by filename (case-sensitive prefix match).",
@@ -43,6 +45,7 @@ export function registerAttachmentTools(
     "get_item_attachment",
     {
       title: "Get Item Attachment",
+      annotations: READ_ONLY,
       description: "Get metadata of a single attachment on a Codebeamer item.",
       inputSchema: {
         itemId: z
@@ -69,6 +72,7 @@ export function registerAttachmentTools(
     "download_item_attachment",
     {
       title: "Download Item Attachment",
+      annotations: DOWNLOAD,
       description:
         "Download the binary content of an attachment and save it to a local file. " +
         "Returns the saved file path together with metadata.",
@@ -134,6 +138,7 @@ export function registerAttachmentTools(
     "upload_item_attachment",
     {
       title: "Upload Item Attachment",
+      annotations: WRITE,
       description:
         "Upload a new attachment to a Codebeamer item. " +
         "Either provide a local file path (filePath) or the file content as a base64-encoded string (fileContentBase64). " +
@@ -197,6 +202,7 @@ export function registerAttachmentTools(
     "update_item_attachment",
     {
       title: "Update Item Attachment",
+      annotations: WRITE,
       description:
         "Replace the content of an existing attachment. " +
         "Either provide a local file path (filePath) or the new file content as a base64-encoded string (fileContentBase64). " +

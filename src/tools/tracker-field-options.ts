@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY } from "./annotations.js";
 import { formatFieldOptions } from "../formatters/field-options-formatter.js";
 
 export function registerTrackerFieldOptionsTool(
@@ -11,6 +12,7 @@ export function registerTrackerFieldOptionsTool(
     "get_field_options",
     {
       title: "Get Field Options",
+      annotations: READ_ONLY,
       description:
         "Discover valid values for a field in a Codebeamer tracker. " +
         "For OptionChoiceField it returns the configured options. " +

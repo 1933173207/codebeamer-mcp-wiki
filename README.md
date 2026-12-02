@@ -207,7 +207,7 @@ Then use `"command": "codebeamer-mcp-wiki"` (no `args`) instead of `npx` in any 
 ### Pinning a specific version
 
 ```json
-"args": ["-y", "codebeamer-mcp-wiki@0.5.8"]
+"args": ["-y", "codebeamer-mcp-wiki@0.5.9"]
 ```
 
 ### Updates
@@ -216,7 +216,7 @@ Then use `"command": "codebeamer-mcp-wiki"` (no `args`) instead of `npx` in any 
 | ------ | --------------- |
 | `npx -y codebeamer-mcp-wiki` | Always fetches the latest version |
 | `npm install -g codebeamer-mcp-wiki` | Stays on installed version. Run `npm update -g codebeamer-mcp-wiki` to update |
-| Pinned version (`@0.5.8`) | Never auto-updates; change the version string manually |
+| Pinned version (`@0.5.9`) | Never auto-updates; change the version string manually |
 
 > ⚠️ **Never commit MCP config files with real credentials** — `.mcp.json` is listed in `.gitignore`. To avoid plaintext credentials entirely, use [`CB_AUTH_FILE`](#storing-credentials-in-an-external-auth-file-recommended) and keep the auth file git-ignored.
 

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY } from "./annotations.js";
 import {
   formatRelations,
   formatReferences,
@@ -17,6 +18,7 @@ export function registerItemDetailTools(
     "get_item_details",
     {
       title: "Get Item Details",
+      annotations: READ_ONLY,
       description:
         "Get the full structured detail of a Codebeamer work item: project, priority, assignees, " +
         "created/updated timestamps, story points, custom fields and test steps. " +
@@ -39,6 +41,7 @@ export function registerItemDetailTools(
     "get_item_relations",
     {
       title: "Get Item Relations",
+      annotations: READ_ONLY,
       description:
         "Get all relations (associations) for a Codebeamer item. " +
         "Shows incoming and outgoing links like 'depends on', 'blocks', 'derived from', etc.",
@@ -60,6 +63,7 @@ export function registerItemDetailTools(
     "get_item_references",
     {
       title: "Get Item References",
+      annotations: READ_ONLY,
       description:
         "Get upstream and downstream traceability references for a Codebeamer item. " +
         "Upstream references point to items this one is derived from (e.g. requirements). " +
@@ -82,6 +86,7 @@ export function registerItemDetailTools(
     "get_item_comments",
     {
       title: "Get Item Comments",
+      annotations: READ_ONLY,
       description:
         "Get all comments (discussion thread) for a Codebeamer item.",
       inputSchema: {
@@ -102,6 +107,7 @@ export function registerItemDetailTools(
     "get_item_reviews",
     {
       title: "Get Item Reviews",
+      annotations: READ_ONLY,
       description:
         "Get all Review Hub reviews for a Codebeamer tracker item. " +
         "Shows the overall review result (APPROVED/REJECTED/UNDECIDED), " +

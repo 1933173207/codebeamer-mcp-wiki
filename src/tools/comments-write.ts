@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { WRITE } from "./annotations.js";
 import { formatComments } from "../formatters/item-formatter.js";
 
 export function registerCommentWriteTools(
@@ -11,6 +12,7 @@ export function registerCommentWriteTools(
     "add_comment",
     {
       title: "Add Comment",
+      annotations: WRITE,
       description:
         "Add a comment to a Codebeamer work item. " +
         "Supports plain text and wiki markup formats. " +

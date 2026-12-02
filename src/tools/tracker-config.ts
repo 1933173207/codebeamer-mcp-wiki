@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import type { CodebeamerClient } from "../client/codebeamer-client.js";
+import { READ_ONLY, WRITE } from "./annotations.js";
 import {
   getTrackerConfig,
   saveTrackerConfig,
@@ -83,6 +84,7 @@ export function registerTrackerConfigTool(
     "get_tracker_config",
     {
       title: "Get Tracker Config",
+      annotations: READ_ONLY,
       description:
         "Read the local tracker configuration file from %USERPROFILE%/.codebeamer-mcp-wiki/config.json. " +
         "Returns required custom fields and their allowed values for a specific tracker. " +
@@ -118,6 +120,7 @@ export function registerTrackerConfigTool(
     "init_tracker_config",
     {
       title: "Init Tracker Config",
+      annotations: WRITE,
       description:
         "Discover all mandatory custom fields and their allowed values for a tracker from the live Codebeamer schema, " +
         "then write them to the local config file at %USERPROFILE%/.codebeamer-mcp-wiki/config.json. " +

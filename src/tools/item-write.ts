@@ -7,6 +7,7 @@ import type {
   CbUpdateItemRequest,
 } from "../client/codebeamer-client.js";
 import { formatItem } from "../formatters/item-formatter.js";
+import { WRITE } from "./annotations.js";
 import {
   getTrackerConfig,
   validateCustomFieldsByConfig,
@@ -222,6 +223,7 @@ export function registerItemWriteTools(
     "create_item",
     {
       title: "Create Item",
+      annotations: WRITE,
       description:
         "Create a new work item in a Codebeamer tracker. " +
         "Use get_tracker to discover available fields, statuses, and priorities. " +
@@ -331,6 +333,7 @@ export function registerItemWriteTools(
     "update_item",
     {
       title: "Update Item",
+      annotations: WRITE,
       description:
         "Update fields on an existing Codebeamer work item. " +
         "Only provide the fields you want to change. " +
